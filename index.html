@@ -35,7 +35,6 @@
   </script>
 
   <style>
-    /* Estilos base y fondo kawaii */
     body {
       font-family: 'Quicksand', sans-serif;
       background-color: #FFF5F8;
@@ -51,7 +50,6 @@
       font-family: 'Fredoka', sans-serif;
     }
 
-    /* Animación para Leebit en la segunda vista */
     @keyframes leebitTreeDance {
       0%, 100% { transform: translateY(0px) rotate(-2deg) scale(1); }
       50% { transform: translateY(-9px) rotate(2.5deg) scale(1.03); }
@@ -60,7 +58,6 @@
       animation: leebitTreeDance 3.2s ease-in-out infinite;
     }
 
-    /* Fondo con formas suaves para la pantalla de inicio */
     .welcome-bg-shapes {
       background-color: #FFE4EC;
       background-image:
@@ -81,7 +78,6 @@
       animation: shapeDrift 6s ease-in-out infinite;
     }
 
-    /* Corazoncitos cayendo en la pantalla de inicio */
     .falling-heart {
       position: fixed;
       top: -12%;
@@ -113,7 +109,6 @@
       }
     }
 
-    /* Animaciones para pantalla de inicio */
     @keyframes welcomeFloat {
       0%, 100% { transform: translateY(0px) rotate(-2deg); }
       50% { transform: translateY(-10px) rotate(2deg); }
@@ -138,7 +133,6 @@
       animation: btnPulse 2.2s infinite;
     }
 
-    /* Copos de nieve animados */
     .snowflake {
       position: fixed;
       top: -10%;
@@ -169,7 +163,6 @@
       }
     }
 
-    /* Pulso suave para sobres listos para abrir */
     @keyframes softGlow {
       0%, 100% {
         box-shadow: 0 8px 20px -4px rgba(255, 117, 151, 0.35), 0 0 0 0 rgba(255, 117, 151, 0.4);
@@ -182,7 +175,6 @@
       animation: softGlow 2.4s infinite;
     }
 
-    /* Sacudida (wiggle) para sobres bloqueados */
     @keyframes wiggle {
       0%, 100% { transform: rotate(0deg); }
       20% { transform: rotate(-5deg); }
@@ -194,7 +186,6 @@
       animation: wiggle 0.45s ease-in-out;
     }
 
-    /* Diseño de sobre tipo carta */
     .envelope-card {
       position: relative;
       transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
@@ -203,7 +194,6 @@
       transform: translateY(-6px) scale(1.02);
     }
 
-    /* Solapa triangular del sobre */
     .envelope-flap {
       clip-path: polygon(0 0, 50% 58%, 100% 0);
       transition: transform 0.35s ease;
@@ -213,7 +203,6 @@
       transform: rotateX(22deg);
     }
 
-    /* Diseño de boleto coleccionable con bordes troquelados */
     .ticket-card {
       position: relative;
       background: linear-gradient(135deg, #FFFFFF 0%, #FFF8FA 100%);
@@ -239,7 +228,6 @@
       box-shadow: inset 2px 0 0 #FF7597;
     }
 
-    /* Sello animado de CANJEADO */
     @keyframes stampPop {
       0% { transform: scale(2.4) rotate(-20deg); opacity: 0; }
       65% { transform: scale(0.92) rotate(-11deg); opacity: 1; }
@@ -249,7 +237,6 @@
       animation: stampPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* ANIMACIÓN DE CONFETI LENTO DE LEEBIT */
     .confetti-piece {
       position: fixed;
       pointer-events: none;
@@ -275,7 +262,6 @@
       }
     }
 
-    /* Scrollbar kawaii */
     ::-webkit-scrollbar {
       width: 8px;
     }
@@ -294,16 +280,49 @@
 <body class="min-h-screen relative selection:bg-pastelPink selection:text-cocoa overflow-hidden">
 
   <!-- AUDIO DE FONDO NAVIDEÑO -->
-  <audio id="bg-music" loop preload="auto">
-    <source src="/snowflower.mp3" type="audio/mpeg" />
+  <audio id="bg-music" loop preload="metadata">
+    <source src="./snowflower.mp3" type="audio/mpeg" />
   </audio>
 
   <!-- Contenedor de nieve -->
   <div id="snow-container" aria-hidden="true"></div>
 
+  <!-- MODAL DE SOLICITUD DE PERMISO DE AUDIO -->
+  <div id="audio-permission-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-cocoa/60 backdrop-blur-sm">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-6 sm:p-7 shadow-2xl border-2 border-pastelPink text-center">
+      <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-blush border border-pastelPink flex items-center justify-center text-3xl">
+        🎶
+      </div>
+      <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-strawberry bg-blush border border-pastelPink px-3 py-0.5 rounded-full mb-2">
+        Permiso de reproducción
+      </span>
+      <h3 class="font-display text-xl sm:text-2xl font-bold text-xmasRed mb-2">
+        ¿Activar música de fondo?
+      </h3>
+      <p class="text-sm text-cocoa/85 font-medium leading-relaxed mb-6">
+        Este sitio solicita tu permiso para reproducir <strong>snowflower.mp3</strong> mientras exploras el calendario. Puedes cambiarlo en cualquier momento.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-3">
+        <button
+          id="deny-audio-btn"
+          type="button"
+          class="flex-1 py-3 px-4 rounded-xl font-bold text-sm bg-blush text-cocoa border border-pastelPink hover:bg-pastelPink/40 transition-colors active:scale-95"
+        >
+          Continuar sin música
+        </button>
+        <button
+          id="allow-audio-btn"
+          type="button"
+          class="flex-1 py-3 px-4 rounded-xl font-display font-semibold text-sm text-white bg-gradient-to-r from-strawberry to-xmasRed hover:from-xmasRed hover:to-strawberry shadow-md transition-all active:scale-95"
+        >
+          Permitir música 🔊
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- PANTALLA DE INICIO ANIMADA CON CORAZONCITOS Y FORMAS -->
   <div id="welcome-screen" class="welcome-bg-shapes fixed inset-0 z-40 flex items-center justify-center p-4 transition-opacity duration-500 overflow-hidden">
-    <!-- Formas geométricas y burbujas suaves de fondo -->
     <div class="welcome-shape w-36 h-36 rounded-full bg-white/55 border-2 border-pastelPink top-8 left-[8%]" style="animation-delay: 0s;"></div>
     <div class="welcome-shape w-24 h-24 rounded-3xl rotate-12 bg-strawberry/15 border border-strawberry/25 top-20 right-[12%]" style="animation-delay: 1.5s;"></div>
     <div class="welcome-shape w-44 h-44 rounded-full bg-goldAccent/20 bottom-10 left-[14%]" style="animation-delay: 2.4s;"></div>
@@ -315,17 +334,14 @@
       <polygon points="50,8 62,38 92,50 62,62 50,92 38,62 8,50 38,38" />
     </svg>
 
-    <!-- Corazoncitos cayendo en el fondo -->
     <div id="welcome-hearts-container" aria-hidden="true"></div>
 
     <div class="relative z-10 bg-white/95 backdrop-blur-md border-2 border-pastelPink rounded-3xl p-7 sm:p-10 max-w-md w-full text-center shadow-2xl overflow-hidden">
-      <!-- Decoraciones animadas dentro de la tarjeta -->
       <span class="absolute top-4 left-5 text-goldAccent text-2xl animate-sparkle">✦</span>
       <span class="absolute top-5 right-6 text-strawberry text-xl animate-bounce">♥</span>
       <span class="absolute bottom-6 left-6 text-pastelPink text-xl animate-pulse">❄</span>
       <span class="absolute bottom-5 right-5 text-goldAccent text-lg animate-sparkle" style="animation-delay: 0.7s;">✨</span>
 
-      <!-- Mini Leebit Arbolito flotando -->
       <div class="flex justify-center mb-4">
         <div class="animate-welcome-float relative">
           <svg width="116" height="132" viewBox="0 0 220 250" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-md">
@@ -365,7 +381,7 @@
         ¡Hallo, Suu! ✨
       </h2>
       <p class="text-sm sm:text-base text-cocoa/85 font-medium leading-relaxed mb-6">
-        Leebit (mi socio) y yo preparamos una sorpresa decembrina muy especial para ti. Sube un poquito el volumen para escuchar la música de fondo mientras abres tus sobres 🎶🐰
+        Leebit (mi socio) y yo preparamos una sorpresa decembrina muy especial para ti. Si no has dado permiso para la música, te lo pediremos al entrar 🎶🐰
       </p>
 
       <div class="flex items-center justify-center gap-2 mb-5">
@@ -375,7 +391,7 @@
           class="inline-flex items-center gap-2 text-xs font-bold text-cocoa bg-blush hover:bg-pastelPink/50 border border-pastelPink px-4 py-2 rounded-full transition-colors"
         >
           <span id="welcome-music-icon">🎵</span>
-          <span id="welcome-music-text">Probar música de fondo</span>
+          <span id="welcome-music-text">Solicitar permiso de música</span>
         </button>
       </div>
 
@@ -397,8 +413,8 @@
     title="Pausar o reproducir música"
     class="hidden fixed bottom-5 right-5 z-40 bg-white/95 backdrop-blur-md border-2 border-pastelPink text-xmasRed hover:bg-blush shadow-lg rounded-full px-4 py-2.5 flex items-center gap-2 font-display font-semibold text-sm transition-all active:scale-95"
   >
-    <span id="floating-music-icon">🔊</span>
-    <span id="floating-music-label">Música: ON</span>
+    <span id="floating-music-icon">🔇</span>
+    <span id="floating-music-label">Música: OFF</span>
   </button>
 
   <!-- Notificación flotante (Toast) -->
@@ -414,7 +430,6 @@
   <!-- Contenido Principal (Segunda Vista) -->
   <div id="main-content" class="hidden relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-16">
 
-    <!-- BOTÓN DE REGRESO A LA PANTALLA DE INICIO -->
     <div class="flex justify-start mb-3">
       <button
         id="back-to-welcome-btn"
@@ -426,10 +441,7 @@
       </button>
     </div>
 
-    <!-- ENCABEZADO CON LEEBIT ARBOLITO ANIMADO -->
     <header class="text-center mb-8">
-    
-      <!-- Ilustración SVG Animada de Leebit vestido de Arbolito Navideño -->
       <div class="flex justify-center mb-3">
         <div class="relative animate-leebit-tree">
           <span class="absolute -left-6 top-8 text-goldAccent text-xl animate-sparkle">✦</span>
@@ -493,7 +505,6 @@
       </p>
     </header>
 
-    <!-- TARJETA DE DEDICATORIA -->
     <section class="max-w-3xl mx-auto mb-8">
       <div class="relative bg-white/90 backdrop-blur-md rounded-3xl p-6 sm:p-8 shadow-lg border-2 border-pastelPink overflow-hidden">
         <div class="absolute top-3 right-4 text-goldAccent/80 text-xl select-none">✨</div>
@@ -513,10 +524,8 @@
       </div>
     </section>
 
-    <!-- BARRA DE ESTADO -->
     <section class="max-w-5xl mx-auto mb-10">
       <div class="bg-white/85 backdrop-blur-md rounded-3xl p-4 sm:p-5 shadow-md border border-pastelPink grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-center">
-        <!-- Fecha actual -->
         <div class="flex items-center gap-3 bg-blush/80 rounded-2xl px-4 py-3 border border-pastelPink/60">
           <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-xl shadow-sm">📅</div>
           <div>
@@ -525,7 +534,6 @@
           </div>
         </div>
 
-        <!-- Sobres abiertos -->
         <div class="flex items-center gap-3 bg-blush/80 rounded-2xl px-4 py-3 border border-pastelPink/60">
           <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-xl shadow-sm">💌</div>
           <div class="w-full">
@@ -539,7 +547,6 @@
           </div>
         </div>
 
-        <!-- Cuenta regresiva -->
         <div class="flex items-center gap-3 bg-blush/80 rounded-2xl px-4 py-3 border border-pastelPink/60">
           <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-xl shadow-sm">⏳</div>
           <div>
@@ -548,7 +555,6 @@
           </div>
         </div>
 
-        <!-- Botón Mis Cupones -->
         <button
           id="open-wallet-btn"
           type="button"
@@ -561,7 +567,6 @@
       </div>
     </section>
 
-    <!-- CUADRÍCULA DE 24 SOBRES -->
     <main>
       <div class="flex items-center justify-between mb-4 px-1">
         <h2 class="font-display text-xl sm:text-2xl font-bold text-cocoa flex items-center gap-2">
@@ -572,12 +577,9 @@
         </span>
       </div>
 
-      <div id="calendar-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 sm:gap-5">
-        <!-- Generación dinámica -->
-      </div>
+      <div id="calendar-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 sm:gap-5"></div>
     </main>
 
-    <!-- PIE DE PÁGINA (MODO VISTA PREVIA Y REINICIAR DESHABILITADOS) -->
     <footer class="mt-16 pt-8 border-t border-pastelPink/80 text-center">
       <p class="text-sm font-semibold text-cocoa/75 mb-5">
         Hecho con muchísimo cariño para Suu ✨ Inspirado en Stray Kids & Leebit 🐰
@@ -690,9 +692,7 @@
         </button>
       </div>
 
-      <div id="wallet-list" class="p-5 overflow-y-auto space-y-3 flex-1">
-        <!-- Lista dinámica -->
-      </div>
+      <div id="wallet-list" class="p-5 overflow-y-auto space-y-3 flex-1"></div>
     </div>
   </div>
 
@@ -724,9 +724,6 @@
   </div>
 
   <script>
-    // =========================================================================
-    // DATOS DE LOS 24 CUPONES CUTE PARA SUU
-    // =========================================================================
     const COUPONS = [
       { day: 1, icon: "🍽️", title: "Cena en tu restaurante favorito", desc: "Tú eliges el lugar, el horario y lo que quieras pedir; yo invito con muchísimo gusto.", note: "Empezamos diciembre consintiéndote como te mereces, Suu ✨" },
       { day: 2, icon: "☕", title: "Tarde de café y postrecito aesthetic", desc: "Vamos a una cafetería linda por tu bebida favorita y un postre rico para platicar a gusto.", note: "Nada mejor que un cafecito rico y tu compañía 🧁💕" },
@@ -754,7 +751,6 @@
       { day: 24, icon: "🎄", title: "Gran Cupón de Navidad para Suu", desc: "Una cita completa planeada de principio a fin solo para ti, llena de detalles especiales.", note: "¡Feliz Navidad, Suu! Gracias por hacer de este diciembre uno inolvidable 🐰✨💖" }
     ];
 
-    // SVG nítido de la carita de Leebit para el confeti
     function createLeebitConfettiSVG() {
       return `
         <svg width="56" height="60" viewBox="0 0 120 130" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -775,9 +771,6 @@
       `;
     }
 
-    // =========================================================================
-    // CORAZONCITOS CAYENDO EN LA PANTALLA DE INICIO
-    // =========================================================================
     function createWelcomeHearts() {
       const container = document.getElementById('welcome-hearts-container');
       if (!container) return;
@@ -797,13 +790,37 @@
       }
     }
 
+    let toastTimeout = null;
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const messageEl = document.getElementById('toast-message');
+      messageEl.textContent = msg;
+      container.classList.remove('opacity-0', '-translate-y-4');
+      container.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        container.classList.add('opacity-0', '-translate-y-4');
+        container.classList.remove('opacity-100', 'translate-y-0');
+      }, 3600);
+    }
+
     // =========================================================================
-    // CONTROL DE PANTALLA DE INICIO Y MÚSICA DE FONDO
+    // PERMISO CONDICIONAL Y CONTROL DE MÚSICA
     // =========================================================================
+    const STORAGE_AUDIO_CONSENT = 'leebit_suu_audio_consent_v1';
     const bgMusic = document.getElementById('bg-music');
     bgMusic.volume = 0.35;
+    let audioLoadError = false;
+    let pendingEnterAfterPrompt = false;
 
-    function updateMusicUI(isPlaying) {
+    function hasGrantedAudioPermission() {
+      return localStorage.getItem(STORAGE_AUDIO_CONSENT) === 'granted';
+    }
+
+    function updateMusicUI() {
+      const isPlaying = !bgMusic.paused && !audioLoadError;
+      const granted = hasGrantedAudioPermission();
       const welcomeIcon = document.getElementById('welcome-music-icon');
       const welcomeText = document.getElementById('welcome-music-text');
       const floatIcon = document.getElementById('floating-music-icon');
@@ -811,32 +828,46 @@
 
       if (isPlaying) {
         welcomeIcon.textContent = '⏸️';
-        welcomeText.textContent = 'Pausar música de prueba';
+        welcomeText.textContent = 'Pausar música';
         floatIcon.textContent = '🔊';
         floatLabel.textContent = 'Música: ON';
       } else {
         welcomeIcon.textContent = '🎵';
-        welcomeText.textContent = 'Probar música de fondo';
+        welcomeText.textContent = granted ? 'Reproducir música' : 'Solicitar permiso de música';
         floatIcon.textContent = '🔇';
         floatLabel.textContent = 'Música: OFF';
       }
     }
 
-    document.getElementById('welcome-music-toggle').addEventListener('click', () => {
-      if (bgMusic.paused) {
-        bgMusic.play().then(() => updateMusicUI(true)).catch(() => {});
-      } else {
-        bgMusic.pause();
-        updateMusicUI(false);
-      }
+    bgMusic.addEventListener('error', () => {
+      audioLoadError = true;
+      updateMusicUI();
     });
 
-    document.getElementById('enter-calendar-btn').addEventListener('click', () => {
+    bgMusic.addEventListener('canplay', () => {
+      audioLoadError = false;
+    });
+
+    bgMusic.addEventListener('play', updateMusicUI);
+    bgMusic.addEventListener('pause', updateMusicUI);
+
+    function openAudioPermissionModal(enterAfterDecision = false) {
+      pendingEnterAfterPrompt = enterAfterDecision;
+      const modal = document.getElementById('audio-permission-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAudioPermissionModal() {
+      const modal = document.getElementById('audio-permission-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function finishEnterCalendar() {
       const welcomeScreen = document.getElementById('welcome-screen');
       const mainContent = document.getElementById('main-content');
       const floatingMusicBtn = document.getElementById('floating-music-btn');
-
-      bgMusic.play().then(() => updateMusicUI(true)).catch(() => updateMusicUI(false));
 
       welcomeScreen.classList.remove('hidden');
       welcomeScreen.classList.add('opacity-0', 'pointer-events-none');
@@ -845,7 +876,79 @@
         mainContent.classList.remove('hidden');
         floatingMusicBtn.classList.remove('hidden');
         document.body.classList.remove('overflow-hidden');
+        updateMusicUI();
       }, 450);
+    }
+
+    async function startGrantedMusicIfPossible() {
+      if (!hasGrantedAudioPermission()) return false;
+      if (audioLoadError) {
+        updateMusicUI();
+        showToast('🐰 Permiso concedido, pero no se cargó ./src/music/snowflower.mp3.');
+        return false;
+      }
+      try {
+        await bgMusic.play();
+        updateMusicUI();
+        return true;
+      } catch (err) {
+        updateMusicUI();
+        showToast('🐰 El navegador no pudo iniciar el audio. Reintenta con el botón de música.');
+        return false;
+      }
+    }
+
+    async function grantAudioAndPlay() {
+      localStorage.setItem(STORAGE_AUDIO_CONSENT, 'granted');
+      closeAudioPermissionModal();
+      const started = await startGrantedMusicIfPossible();
+      if (started) {
+        showToast('🐰 Música de fondo activada.');
+      }
+    }
+
+    function denyAudioPermission() {
+      localStorage.setItem(STORAGE_AUDIO_CONSENT, 'denied');
+      bgMusic.pause();
+      updateMusicUI();
+      closeAudioPermissionModal();
+      showToast('🐰 Continuarás sin música de fondo.');
+    }
+
+    document.getElementById('allow-audio-btn').addEventListener('click', async () => {
+      const shouldEnter = pendingEnterAfterPrompt;
+      pendingEnterAfterPrompt = false;
+      await grantAudioAndPlay();
+      if (shouldEnter) finishEnterCalendar();
+    });
+
+    document.getElementById('deny-audio-btn').addEventListener('click', () => {
+      const shouldEnter = pendingEnterAfterPrompt;
+      pendingEnterAfterPrompt = false;
+      denyAudioPermission();
+      if (shouldEnter) finishEnterCalendar();
+    });
+
+    document.getElementById('welcome-music-toggle').addEventListener('click', async () => {
+      if (!bgMusic.paused) {
+        bgMusic.pause();
+        updateMusicUI();
+        return;
+      }
+      if (hasGrantedAudioPermission()) {
+        await startGrantedMusicIfPossible();
+      } else {
+        openAudioPermissionModal(false);
+      }
+    });
+
+    document.getElementById('enter-calendar-btn').addEventListener('click', async () => {
+      if (hasGrantedAudioPermission()) {
+        await startGrantedMusicIfPossible();
+        finishEnterCalendar();
+      } else {
+        openAudioPermissionModal(true);
+      }
     });
 
     document.getElementById('back-to-welcome-btn').addEventListener('click', () => {
@@ -860,19 +963,24 @@
       welcomeScreen.classList.remove('hidden');
       void welcomeScreen.offsetWidth;
       welcomeScreen.classList.remove('opacity-0', 'pointer-events-none');
+      updateMusicUI();
     });
 
-    document.getElementById('floating-music-btn').addEventListener('click', () => {
-      if (bgMusic.paused) {
-        bgMusic.play().then(() => updateMusicUI(true));
-      } else {
+    document.getElementById('floating-music-btn').addEventListener('click', async () => {
+      if (!bgMusic.paused) {
         bgMusic.pause();
-        updateMusicUI(false);
+        updateMusicUI();
+        return;
+      }
+      if (hasGrantedAudioPermission()) {
+        await startGrantedMusicIfPossible();
+      } else {
+        openAudioPermissionModal(false);
       }
     });
 
     // =========================================================================
-    // ESTADO Y LOCALSTORAGE (INICIA CON SOBRES CERRADOS)
+    // ESTADO Y LOCALSTORAGE
     // =========================================================================
     const STORAGE_OPENED = 'leebit_suu_opened_v2';
     const STORAGE_REDEEMED = 'leebit_suu_redeemed_v2';
@@ -881,18 +989,14 @@
     let redeemedDays = new Set();
     let previewMode = false;
     let activeModalDay = null;
-    let toastTimeout = null;
 
     function loadProgress() {
       try {
-        const savedOpened = JSON.parse(localStorage.getItem(STORAGE_OPENED) || '[]');
-        const savedRedeemed = JSON.parse(localStorage.getItem(STORAGE_REDEEMED) || '[]');
-        openedDays = new Set(Array.isArray(savedOpened) ? savedOpened : []);
-        redeemedDays = new Set(Array.isArray(savedRedeemed) ? savedRedeemed : []);
-      } catch (e) {
-        openedDays = new Set();
-        redeemedDays = new Set();
-      }
+        localStorage.removeItem(STORAGE_OPENED);
+        localStorage.removeItem(STORAGE_REDEEMED);
+      } catch (e) {}
+      openedDays = new Set();
+      redeemedDays = new Set();
     }
 
     function saveProgress() {
@@ -900,9 +1004,6 @@
       localStorage.setItem(STORAGE_REDEEMED, JSON.stringify([...redeemedDays]));
     }
 
-    // =========================================================================
-    // LÓGICA DE FECHAS Y DESBLOQUEO
-    // =========================================================================
     function getUnlockedMaxDay() {
       if (previewMode) return 24;
       const now = new Date();
@@ -912,23 +1013,6 @@
       return 0;
     }
 
-    function showToast(msg) {
-      const container = document.getElementById('toast-container');
-      const messageEl = document.getElementById('toast-message');
-      messageEl.textContent = msg;
-      container.classList.remove('opacity-0', '-translate-y-4');
-      container.classList.add('opacity-100', 'translate-y-0');
-
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        container.classList.add('opacity-0', '-translate-y-4');
-        container.classList.remove('opacity-100', 'translate-y-0');
-      }, 3200);
-    }
-
-    // =========================================================================
-    // ANIMACIÓN DE CONFETI LENTO DE LEEBIT
-    // =========================================================================
     function launchConfetti(x, y) {
       const parentX = x || window.innerWidth / 2;
       const parentY = y || window.innerHeight / 2;
@@ -963,9 +1047,6 @@
       }
     }
 
-    // =========================================================================
-    // RENDERIZADO DE SOBRES Y UI
-    // =========================================================================
     function updateStatsUI() {
       const now = new Date();
       const options = { weekday: 'long', day: 'numeric', month: 'long' };
@@ -1075,9 +1156,6 @@
       });
     }
 
-    // =========================================================================
-    // MODALES (CUPÓN Y BILLETERA)
-    // =========================================================================
     function openCouponModal(day) {
       const item = COUPONS.find((c) => c.day === day);
       if (!item) return;
@@ -1142,7 +1220,6 @@
       showToast('🐰 ¡Cupón canjeado! Tómale captura y mándamelo para hacerlo realidad 💖');
     });
 
-    // Billetera "Mis Cupones"
     document.getElementById('open-wallet-btn').addEventListener('click', () => {
       const list = document.getElementById('wallet-list');
       list.innerHTML = '';
@@ -1195,7 +1272,6 @@
       document.getElementById('wallet-modal').classList.remove('flex');
     });
 
-    // Modo Vista Previa y Reinicio deshabilitados
     document.getElementById('preview-toggle').addEventListener('change', (e) => {
       e.preventDefault();
       e.target.checked = false;
@@ -1216,7 +1292,6 @@
       document.getElementById('reset-modal').classList.remove('flex');
     });
 
-    // Generador de copos de nieve
     function createSnowflakes() {
       const container = document.getElementById('snow-container');
       const flakes = ['❄', '❅', '❆', '✦'];
@@ -1232,13 +1307,13 @@
       }
     }
 
-    // Inicialización
     loadProgress();
     createWelcomeHearts();
     createSnowflakes();
     renderGrid();
     updateStatsUI();
     updateCountdown();
+    updateMusicUI();
     setInterval(updateCountdown, 1000);
   </script>
 </body>
